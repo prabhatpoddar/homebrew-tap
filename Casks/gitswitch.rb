@@ -12,15 +12,15 @@ cask "gitswitch" do
     strategy :github_latest
   end
 
-  depends_on macos: ">= :sonoma"
   depends_on arch: :arm64
+  depends_on macos: :sonoma
 
   app "GitSwitcher.app"
 
-  postflight do
-    system_command "/usr/bin/xattr",
-                   args:         ["-dr", "com.apple.quarantine", "#{appdir}/GitSwitcher.app"],
-                   must_succeed: false
+  postflight_steps do
+    run "/usr/bin/xattr",
+        args:         ["-dr", "com.apple.quarantine", "{{appdir}}/GitSwitcher.app"],
+        must_succeed: false
   end
 
   zap trash: [
